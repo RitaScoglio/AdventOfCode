@@ -7,7 +7,7 @@ class Day01 {
     fun main() {
         val frequencies = readFileAsList("input.txt").groupingBy { it }.eachCount().entries.sortedBy { it.value }
         println(product(frequencies.takeLast(3)))
-        println(product(frequencies.reversed().takeLast(3)))
+        println(product(frequencies.take(3)))
     }
 
     private fun product(entries: List<Map.Entry<String, Int>>): Int =
